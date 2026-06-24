@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שני, רוצה לצאת איתי לדייט?</title>
+
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e7, #fff);
+      color: #4a2040;
+      overflow-x: hidden;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 750px;
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    h1 { color: #b33473; }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      cursor: pointer;
+      margin: 6px;
+      font-size: 1rem;
+    }
+
+    .primary {
+      background: #ff4f93;
+      color: white;
+    }
+
+    .ghost {
+      background: #eee;
+    }
+
+    .secondary {
+      background: white;
+      border: 2px solid #ff4f93;
+      color: #ff4f93;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .option-card {
+      border: 2px solid #ffd2e4;
+      padding: 12px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .selected {
+      border-color: #ff4f93;
+      background: #ffe6f0;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .footer-actions {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+      <h1>שני, רוצה לצאת איתי לדייט? 💖</h1>
+
+      <button class="primary" onclick="goToPage(2)">כן 😍</button>
+
+      <button class="secondary" id="noBtn">לא 🙈</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+      <h2>בחרי דייט 💕</h2>
+
+      <div class="options-grid">
+        <div class="option-card" onclick="selectOption(this,'פיקניק')">🧺 פיקניק</div>
+        <div class="option-card" onclick="selectOption(this,'סרט')">🎬 סרט</div>
+        <div class="option-card" onclick="selectOption(this,'מסעדה')">🍝 מסעדה</div>
+        <div class="option-card" onclick="selectOption(this,'יין וסושי בשכשוכית אצל שני')">
+          🍷🍣💦 יין וסושי בשכשוכית אצל שני
+        </div>
+      </div>
+
+      <button class="primary" onclick="goToPage(3)">המשך</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3">
+      <h2>מתי הדייט? 📅</h2>
+
+      <input type="date" id="dateInput" />
+      <input type="time" id="timeInput" />
+
+      <button class="primary" onclick="goToPage(4)">סיכום</button>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page" id="page4">
+      <h2>זה רשמי 💘</h2>
+
+      <p id="summary"></p>
+
+      <div class="footer-actions">
+        <button class="primary" onclick="sendToWhatsApp()">שלחי ללינוי בוואטסאפ 💌</button>
+        <button class="ghost" onclick="goToPage(1)">להתחלה</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let selectedOption = "";
+
+function goToPage(num){
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page"+num).classList.add("active");
+
+  if(num === 4){
+    const date = document.getElementById("dateInput").value;
+    const time = document.getElementById("timeInput").value;
+
+    document.getElementById("summary").innerText =
+      `סוג דייט: ${selectedOption}
+תאריך: ${date}
+שעה: ${time}`;
+  }
+}
+
+function selectOption(el,val){
+  document.querySelectorAll(".option-card").forEach(c => c.classList.remove("selected"));
+  el.classList.add("selected");
+  selectedOption = val;
+}
+
+/* כפתור וואטסאפ */
+function sendToWhatsApp() {
+
+  const phoneNumber = "972527791304"; 
+  // 👈 תשני כאן למספר שלך
+
+  const date = document.getElementById("dateInput").value;
+  const time = document.getElementById("timeInput").value;
+
+  const message =
+`הייי 💖
+אני מאשרת את הדייט שלנו 😍
+
+סוג דייט: ${selectedOption}
+תאריך: ${date}
+שעה: ${time}
+
+מחכה כבר 🥹💕`;
+
+  const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
